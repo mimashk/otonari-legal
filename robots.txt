@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mimashk.github.io/otonari-legal/sitemap.xml

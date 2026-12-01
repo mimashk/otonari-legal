@@ -3,83 +3,403 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Otonari | Otonari</title>
-<meta name="description" content="Otonari の法務文書とサポート">
+<title>Otonari｜妊活の薬・注射の飲み忘れを防ぐ服薬アラームアプリ</title>
+<meta name="description" content="妊活・不妊治療の薬と注射の飲み忘れを防ぐ服薬アラームアプリです。トリガー注射はマナーモードでも音で知らせ、通知に薬の名前は出しません。薬の登録・通知・記録に絞ったシンプルな設計です。">
+<link rel="canonical" href="https://mimashk.github.io/otonari-legal/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#EAFBF8">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Otonari">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="Otonari｜妊活の薬・注射の飲み忘れを防ぐ服薬アラームアプリ">
+<meta property="og:description" content="妊活・不妊治療の薬と注射の飲み忘れを防ぐ服薬アラームアプリです。トリガー注射はマナーモードでも音で知らせ、通知に薬の名前は出しません。薬の登録・通知・記録に絞ったシンプルな設計です。">
+<meta property="og:url" content="https://mimashk.github.io/otonari-legal/">
+<meta property="og:image" content="https://mimashk.github.io/otonari-legal/assets/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
 <style>
-:root{
-  --bg:#F4FAF9; --surface:#FFFFFF; --text:#12302B; --muted:#5A7370;
-  --accent:#15796A; --border:#E2EEEC; --mark:#EBF4F2;
+body{margin:0;background:#F4FAF9;-webkit-text-size-adjust:100%}
+a{color:#15796A}a:hover{color:#12302B}
+summary{cursor:pointer}
+header{position:sticky;top:0;z-index:10}
+section{scroll-margin-top:88px}
+@media (max-width: 600px){
+.pc-only{display:none !important}
+.hero-vis{height:470px !important}
+.hero-circle{width:300px !important}
+.hero-woman{width:270px !important}
+.hero-strokes{left:250px !important;top:250px !important;width:64px !important;height:64px !important}
+.partner-grid{grid-template-columns:minmax(0,1fr) !important;gap:28px !important}
+.partner-circle{max-width:160px !important}
 }
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#0E1A18; --surface:#152523; --text:#E8F2F0; --muted:#9DB5B1;
-    --accent:#66D9DB; --border:#24403C; --mark:#1C302D;
-  }
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{
-  margin:0; background:var(--bg); color:var(--text);
-  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN",
-    "Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
-  font-size:16px; line-height:1.9;
-}
-.wrap{max-width:720px; margin:0 auto; padding:0 20px 80px}
-header{border-bottom:1px solid var(--border); background:var(--surface)}
-.head{max-width:720px; margin:0 auto; padding:18px 20px}
-.brand{font-size:17px; font-weight:700; letter-spacing:.02em; text-decoration:none; color:var(--text)}
-nav{margin-top:10px; display:flex; flex-wrap:wrap; gap:16px}
-nav a{font-size:13px; color:var(--muted); text-decoration:none}
-nav a:hover{color:var(--accent)}
-nav a[aria-current]{color:var(--accent); font-weight:700}
-h1{font-size:26px; line-height:1.45; margin:40px 0 8px; letter-spacing:.01em}
-h2{font-size:19px; line-height:1.5; margin:44px 0 10px; padding-top:18px; border-top:1px solid var(--border)}
-h3{font-size:16px; margin:28px 0 6px; color:var(--accent)}
-h4{font-size:15px; margin:22px 0 4px}
-p{margin:14px 0}
-ul,ol{margin:14px 0; padding-left:1.4em}
-li{margin:6px 0}
-a{color:var(--accent)}
-strong{font-weight:700}
-code{
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.88em;
-  background:var(--mark); padding:.12em .4em; border-radius:4px;
-}
-hr{border:0; border-top:1px solid var(--border); margin:36px 0}
-.scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:18px 0}
-table{border-collapse:collapse; width:100%; font-size:14.5px; line-height:1.75}
-th,td{border:1px solid var(--border); padding:9px 12px; text-align:left; vertical-align:top}
-th{background:var(--mark); font-weight:700; white-space:nowrap}
-footer{
-  max-width:720px; margin:0 auto; padding:28px 20px 60px;
-  border-top:1px solid var(--border); color:var(--muted); font-size:13px;
-}
-footer a{color:var(--muted)}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Otonari（オトナリ）", "description": "妊活・不妊治療の薬と注射の飲み忘れを防ぐ服薬アラームアプリです。トリガー注射はマナーモードでも音で知らせ、通知に薬の名前は出しません。薬の登録・通知・記録に絞ったシンプルな設計です。", "applicationCategory": "HealthApplication", "operatingSystem": "iOS", "url": "https://mimashk.github.io/otonari-legal/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "妊活中の薬の飲み忘れを防ぐには、どうすればいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "薬ごとに時刻を決めて、通知が届くようにしておくと、頭の中だけで覚えておく必要がなくなります。Otonariでは、薬を登録するとその時刻に通知が届き、通知から記録まで行えます。"}}, {"@type": "Question", "name": "トリガー注射の時間を忘れないようにできますか？", "acceptedAnswer": {"@type": "Answer", "text": "登録した時刻に通知が届きます。分類を「トリガー」にした薬は、端末がマナーモードでも通知音が鳴ります。「今日」の一覧ではトリガー注射を色分けして表示します。打つ時刻は、必ず医療機関の指示に従ってください。"}}, {"@type": "Question", "name": "通知を見られて、妊活中だと知られませんか？", "acceptedAnswer": {"@type": "Answer", "text": "通知に薬の名前は出ません。通知の文面は自分で変更できます。アプリは生体認証でロックでき、アプリを切り替えている間は画面がぼかされます。"}}, {"@type": "Question", "name": "パートナーに薬の内容は伝わりますか？", "acceptedAnswer": {"@type": "Answer", "text": "伝わりません。パートナーに届くのは、決まった時刻を過ぎても記録がないことを知らせる通知だけです。"}}, {"@type": "Question", "name": "料金はかかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "薬の登録・通知・記録は無料です。パートナーへの通知のみ有料で、月額500円または年額4,800円です。"}}, {"@type": "Question", "name": "Otonariは医療機器ですか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。Otonariは服薬の時刻を知らせるリマインダーアプリで、医師や薬剤師の指導に代わるものではありません。"}}]}</script>
 </head>
 <body>
-<header><div class="head">
-<a class="brand" href="index.html">Otonari</a>
-<nav><a href="privacy-policy.html">プライバシーポリシー</a><a href="terms-of-service.html">利用規約</a><a href="support.html">サポート</a><a href="account-deletion.html">アカウントの削除</a></nav>
-</div></header>
-<main class="wrap">
-<h1>Otonari</h1>
-<p>妊活・不妊治療のお薬アラーム「Otonari」に関する文書です。</p>
-<ul>
-<li><a href="privacy-policy.html">プライバシーポリシー</a></li>
-<li><a href="terms-of-service.html">利用規約</a></li>
-<li><a href="support.html">サポート</a></li>
-<li><a href="account-deletion.html">アカウントの削除</a></li>
-</ul>
+<div style="background: #F4FAF9; font-family: 'Noto Sans JP', sans-serif; color: #12302B; line-height: 1.7">  <header style="background: #FFFFFF; border-bottom: 1px solid #E2EEEC">
+    <div style="max-width: 1120px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+      <a href="#top" aria-label="Otonari トップへ" style="display: flex; align-items: center"><img src="assets/logo-otonari.png" alt="Otonari" style="height: 44px; width: auto; display: block"></a>
+      <nav aria-label="ページ内リンク" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; font-size: 15px; font-weight: 500">
+        <a href="#features" class="pc-only" style="color: #12302B; text-decoration: none">できること</a>
+        <a href="#partner" class="pc-only" style="color: #12302B; text-decoration: none">パートナー</a>
+        <a href="#privacy" class="pc-only" style="color: #12302B; text-decoration: none">プライバシー</a>
+        <a href="#price" class="pc-only" style="color: #12302B; text-decoration: none">料金</a>
+        <a href="#faq" class="pc-only" style="color: #12302B; text-decoration: none">よくある質問</a>
+        <a href="#download" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #15796A; color: #FFFFFF; text-decoration: none; font-weight: 700">ダウンロード</a>
+      </nav>
+    </div>
+  </header>
 
-</main>
-<footer>
-<p>お問い合わせ: <a href="mailto:otonari.app@gmail.com">otonari.app@gmail.com</a></p>
-<p>&copy; Otonari</p>
-</footer>
+  <section id="top" style="padding: 72px 24px 80px">
+    <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+      <div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 24px">
+        <div style="font-size: 16px; font-weight: 700; color: #15796A; letter-spacing: 0.06em; padding: 6px 18px; border: 2px solid #66D9DB; border-radius: 999px; background: #FFFFFF">妊活中の服薬リマインダー</div>
+        <h1 style="margin: 0; font-size: clamp(32px, 4.4vw, 54px); font-weight: 900; line-height: 1.35; letter-spacing: 0.02em">妊活の薬と注射の<br><span style="color: #15796A">飲み忘れ</span>を、<br>アラームで防ぐアプリ</h1>
+        <p style="margin: 0; font-size: 18px; color: #5A7370; max-width: 34em">Otonariは、妊活・不妊治療中の薬と注射を、決めた時刻に通知でお知らせします。トリガー注射のように時刻が決まっているものも、通知と記録で管理できます。</p>
+        <div id="download" style="display: flex; flex-wrap: wrap; gap: 12px">
+          <span style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 28px; border-radius: 16px; font-weight: 700; font-size: 16px; border: 2px solid #12302B; color: #12302B">App Store で近日公開</span>
+        </div>
+        <p style="margin: 0; font-size: 14px; color: #5A7370">薬の登録・通知・記録は無料で使えます。Android版は準備中です。</p>
+      </div>
+      <div style="flex: 1 1 400px; min-width: 0; display: flex; justify-content: center">
+        <div class="hero-vis" style="position: relative; width: 100%; max-width: 480px; height: 620px">
+          <div class="hero-circle" style="position: absolute; left: 0; bottom: 0; width: 420px; max-width: 100%; aspect-ratio: 1 / 1; border-radius: 999px; background: #FFFFFF"></div>
+          <img src="assets/illust-woman.png" alt="スマートフォンを見る女性" class="hero-woman" style="position: absolute; left: 0; bottom: 0; width: 400px; max-width: 90%; height: auto; display: block">
+          <svg class="hero-strokes" aria-hidden="true" width="90" height="90" viewBox="0 0 200 200" style="position: absolute; left: 372px; top: 300px">
+            <g stroke-linecap="round" stroke-width="22" fill="none">
+              <path d="M40 90 L60 30" stroke="#15796A"></path>
+              <path d="M90 110 L140 60" stroke="#66D9DB"></path>
+              <path d="M110 160 L175 140" stroke="#F5C45E"></path>
+            </g>
+          </svg>
+          <div style="position: absolute; right: 0; top: 0; width: 310px; max-width: 80%; display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; gap: 12px; align-items: center; padding: 14px 16px; background: #FFFFFF; border-radius: 20px; box-shadow: 0 12px 30px rgba(18, 48, 43, 0.12)">
+              <img src="assets/app-icon.png" alt="" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #E2EEEC; flex-shrink: 0">
+              <div style="display: flex; flex-direction: column; min-width: 0; flex-grow: 1; line-height: 1.5">
+                <div style="display: flex; justify-content: space-between; font-size: 12px; color: #5A7370"><span>Otonari</span><span>7:30</span></div>
+                <div style="font-size: 15px; font-weight: 700">持ち物の確認</div>
+                <div style="font-size: 13px">今日この後に使う分を、出かける前に確認してください</div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 12px; align-items: center; padding: 14px 16px; background: #FFFFFF; border-radius: 20px; box-shadow: 0 12px 30px rgba(18, 48, 43, 0.12)">
+              <img src="assets/app-icon.png" alt="" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #E2EEEC; flex-shrink: 0">
+              <div style="display: flex; flex-direction: column; min-width: 0; flex-grow: 1; line-height: 1.5">
+                <div style="display: flex; justify-content: space-between; font-size: 12px; color: #5A7370"><span>Otonari</span><span>8:00</span></div>
+                <div style="font-size: 15px; font-weight: 700">確認する項目があります</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: #FFFFFF; padding: 80px 24px">
+    <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+      <h2 style="margin: 0; text-align: center; font-size: clamp(26px, 3vw, 36px); font-weight: 900; line-height: 1.4">こんなことはありませんか</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+        <div style="padding: 28px; border-radius: 24px; background: #F4FAF9; display: flex; flex-direction: column; gap: 12px">
+          <div style="font-size: 14px; font-weight: 900; color: #15796A">01</div>
+          <p style="margin: 0; font-size: 18px; font-weight: 700">薬の種類や時間が増えて、頭の中だけで覚えておくのが大変</p>
+        </div>
+        <div style="padding: 28px; border-radius: 24px; background: #F4FAF9; display: flex; flex-direction: column; gap: 12px">
+          <div style="font-size: 14px; font-weight: 900; color: #15796A">02</div>
+          <p style="margin: 0; font-size: 18px; font-weight: 700">パートナーに確認をお願いしたいけれど、毎回自分から頼むのは避けたい</p>
+        </div>
+        <div style="padding: 28px; border-radius: 24px; background: #F4FAF9; display: flex; flex-direction: column; gap: 12px">
+          <div style="font-size: 14px; font-weight: 900; color: #15796A">03</div>
+          <p style="margin: 0; font-size: 18px; font-weight: 700">通知を職場の人に見られて、妊活中だと気づかれたくない</p>
+        </div>
+      </div>
+      <p style="margin: 0; text-align: center; font-size: 18px; color: #5A7370">Otonariは、服薬の登録・通知・記録に機能を絞った、妊活中のためのリマインダーアプリです。</p>
+    </div>
+  </section>
+
+  <section id="features" style="padding: 72px 24px 24px">
+    <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 64px">
+      <h2 style="margin: 0; text-align: center; font-size: clamp(26px, 3vw, 36px); font-weight: 900; line-height: 1.4">Otonariでできること</h2>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+        <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <div style="font-size: 15px; font-weight: 900; color: #15796A">通知</div>
+          <h3 style="margin: 0; font-size: clamp(24px, 2.6vw, 32px); font-weight: 900; line-height: 1.45">薬の時間と、出かける前に<br>通知でお知らせ</h3>
+          <p style="margin: 0; font-size: 17px; color: #5A7370">登録した時刻に通知が届きます。朝の外出前には、今日この後に使う分を確認する「持ち物の確認」も届きます。通知の「確認した」を押すと、そのまま記録できます。</p>
+        </div>
+        <div style="flex: 1 1 360px; min-width: 0; display: flex; justify-content: center">
+          <div style="width: 100%; max-width: 440px; box-sizing: border-box; padding: 32px 24px; border-radius: 36px; background: #E3F4F1; display: flex; flex-direction: column; gap: 14px">
+            <div style="display: flex; gap: 12px; align-items: center; padding: 16px 18px; background: #FFFFFF; border-radius: 20px">
+              <img src="assets/app-icon.png" alt="" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #E2EEEC; flex-shrink: 0">
+              <div style="display: flex; flex-direction: column; min-width: 0; flex-grow: 1; line-height: 1.5">
+                <div style="display: flex; justify-content: space-between; font-size: 12px; color: #5A7370"><span>Otonari</span><span>7:30</span></div>
+                <div style="font-size: 15px; font-weight: 700">持ち物の確認</div>
+                <div style="font-size: 13px">今日この後に使う分を、出かける前に確認してください</div>
+              </div>
+            </div>
+            <div style="padding: 16px 18px; background: #FFFFFF; border-radius: 20px; display: flex; flex-direction: column; gap: 12px">
+              <div style="display: flex; gap: 12px; align-items: center">
+                <img src="assets/app-icon.png" alt="" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #E2EEEC; flex-shrink: 0">
+                <div style="display: flex; flex-direction: column; min-width: 0; flex-grow: 1; line-height: 1.5">
+                  <div style="display: flex; justify-content: space-between; font-size: 12px; color: #5A7370"><span>Otonari</span><span>8:00</span></div>
+                  <div style="font-size: 15px; font-weight: 700">確認する項目があります</div>
+                </div>
+              </div>
+              <div style="display: flex; gap: 8px">
+                <div style="flex: 1 1 0; text-align: center; padding: 8px 0; border-radius: 12px; background: #15796A; color: #FFFFFF; font-size: 14px; font-weight: 700">確認した</div>
+                <div style="flex: 1 1 0; text-align: center; padding: 8px 0; border-radius: 12px; background: #F4FAF9; color: #9E5427; font-size: 14px; font-weight: 700">スキップ</div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 12px; align-items: center; padding: 16px 18px; background: #FFFFFF; border-radius: 20px; opacity: 0.85">
+              <img src="assets/app-icon.png" alt="" style="width: 44px; height: 44px; border-radius: 10px; border: 1px solid #E2EEEC; flex-shrink: 0">
+              <div style="display: flex; flex-direction: column; min-width: 0; flex-grow: 1; line-height: 1.5">
+                <div style="display: flex; justify-content: space-between; font-size: 12px; color: #5A7370"><span>Otonari</span><span>8:30</span></div>
+                <div style="font-size: 15px; font-weight: 700">まだ確認できていません</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; flex-direction: row-reverse; align-items: center; gap: 48px">
+        <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <div style="font-size: 15px; font-weight: 900; color: #B45309">トリガー注射</div>
+          <h3 style="margin: 0; font-size: clamp(24px, 2.6vw, 32px); font-weight: 900; line-height: 1.45">トリガー注射は、<br>マナーモードでも鳴らせます</h3>
+          <p style="margin: 0; font-size: 17px; color: #5A7370">分類を「トリガー」にした薬は、端末がマナーモードでも通知音が鳴ります。周期に1回、時刻を外せない注射のための仕組みです。ほかの薬の通知は、端末の設定に従います。「今日」の一覧では、トリガー注射を色分けして表示します。</p>
+        </div>
+        <div style="flex: 1 1 360px; min-width: 0; display: flex; justify-content: center">
+          <div style="width: 260px; max-width: 100%; height: 520px; box-sizing: border-box; border: 10px solid #12302B; border-radius: 44px; overflow: hidden; background: #F4FAF9">
+            <img loading="lazy" src="assets/screen-today.png" alt="今日の予定画面。22時のトリガー注射が色分けされている" style="display: block; width: 100%; height: auto">
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+        <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <div style="font-size: 15px; font-weight: 900; color: #15796A">登録</div>
+          <h3 style="margin: 0; font-size: clamp(24px, 2.6vw, 32px); font-weight: 900; line-height: 1.45">次の周期も、<br>登録し直さなくていい</h3>
+          <p style="margin: 0; font-size: 17px; color: #5A7370">前の周期で使った薬を一覧から選ぶだけで、名前・用量・飲み方を引き継いで登録できます。これまでの記録もそのまま残ります。内服・注射・点鼻・腟剤・坐薬・貼付・サプリに対応しています。</p>
+        </div>
+        <div style="flex: 1 1 360px; min-width: 0; display: flex; justify-content: center">
+          <div style="width: 260px; max-width: 100%; height: 520px; box-sizing: border-box; border: 10px solid #12302B; border-radius: 44px; overflow: hidden; background: #F4FAF9">
+            <img loading="lazy" src="assets/screen-register.png" alt="登録済みの薬から選んで登録する画面" style="display: block; width: 100%; height: auto">
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; flex-direction: row-reverse; align-items: center; gap: 48px">
+        <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <div style="font-size: 15px; font-weight: 900; color: #15796A">履歴</div>
+          <h3 style="margin: 0; font-size: clamp(24px, 2.6vw, 32px); font-weight: 900; line-height: 1.45">飲み忘れた日が、<br>カレンダーでわかる</h3>
+          <p style="margin: 0; font-size: 17px; color: #5A7370">「すべて記録」「一部」「記録なし」を色で表示します。日付を押すと、その日の記録を確認できます。</p>
+        </div>
+        <div style="flex: 1 1 360px; min-width: 0; display: flex; justify-content: center">
+          <div style="width: 260px; max-width: 100%; height: 520px; box-sizing: border-box; border: 10px solid #12302B; border-radius: 44px; overflow: hidden; background: #F4FAF9">
+            <img loading="lazy" src="assets/screen-history.png" alt="カレンダーで記録を振り返る履歴画面" style="display: block; width: 100%; height: auto">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="partner" style="padding: 72px 24px">
+    <div style="max-width: 1120px; margin: 0 auto; padding: clamp(28px, 5vw, 64px); box-sizing: border-box; border-radius: 40px; background: #E3F4F1; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+      <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <div style="font-size: 15px; font-weight: 900; color: #15796A">パートナーと見守る（有料）</div>
+        <h2 style="margin: 0; font-size: clamp(26px, 3vw, 36px); font-weight: 900; line-height: 1.4">薬を飲み忘れたら、<br>パートナーにも届く</h2>
+        <p style="margin: 0; font-size: 17px; color: #5A7370">決まった時刻を過ぎても記録がないときは、パートナーのスマホに「確認が取れていません」と通知します。薬の名前や種類、普段の服薬状況は送りません。毎回お願いしなくても、必要なときだけ気づいてもらえます。</p>
+      </div>
+      <div style="flex: 1 1 420px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: end" class="partner-grid">
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+          <div style="width: 100%; box-sizing: border-box; padding: 14px 16px; background: #FFFFFF; border-radius: 20px; display: flex; flex-direction: column; line-height: 1.5">
+            <div style="font-size: 12px; color: #5A7370">22:00 の予定</div>
+            <div style="font-size: 15px; font-weight: 700; color: #9E5427">まだ記録がありません</div>
+          </div>
+          <div class="partner-circle" style="width: 100%; max-width: 220px; aspect-ratio: 1 / 1; border-radius: 999px; background: #FFFFFF; overflow: hidden; display: flex; align-items: flex-end; justify-content: center">
+            <img src="assets/illust-woman.png" alt="スマートフォンを見る女性" style="width: 92%; height: auto; display: block">
+          </div>
+          <div style="font-size: 16px; font-weight: 700">あなた</div>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+          <div style="width: 100%; box-sizing: border-box; padding: 14px 16px; background: #FFFFFF; border-radius: 20px; display: flex; gap: 10px; align-items: center; box-shadow: 0 12px 30px rgba(18, 48, 43, 0.12)">
+            <img src="assets/app-icon.png" alt="" style="width: 40px; height: 40px; border-radius: 9px; border: 1px solid #E2EEEC; flex-shrink: 0">
+            <div style="display: flex; flex-direction: column; min-width: 0; line-height: 1.5">
+              <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: #5A7370"><span>Otonari</span><span>22:30</span></div>
+              <div style="font-size: 14px; font-weight: 700">確認が取れていません</div>
+              <div style="font-size: 12px">声をかけてあげてください。</div>
+            </div>
+          </div>
+          <div class="partner-circle" style="width: 100%; max-width: 220px; aspect-ratio: 1 / 1; border-radius: 999px; background: #FFFFFF; overflow: hidden; display: flex; align-items: flex-end; justify-content: center">
+            <img loading="lazy" src="assets/illust-man.png" alt="スマートフォンを見る男性" style="width: 88%; height: auto; display: block">
+          </div>
+          <div style="font-size: 16px; font-weight: 700">パートナー</div>
+        </div>
+      </div>
+    </div>
+  </section>  <section id="privacy" style="background: #FFFFFF; padding: 72px 24px">
+    <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+        <div style="font-size: 15px; font-weight: 900; color: #15796A">プライバシー</div>
+        <h2 style="margin: 0; font-size: clamp(26px, 3vw, 36px); font-weight: 900; line-height: 1.4"><span style="display: inline-block">職場でも、</span><span style="display: inline-block">人目を気にせず使えます</span></h2>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <div style="height: 300px; box-sizing: border-box; padding: 24px 20px; border-radius: 32px; background: #F4FAF9; display: flex; flex-direction: column; justify-content: center; gap: 10px">
+            <div style="font-size: 13px; font-weight: 700; color: #5A7370">よくある通知</div>
+            <div style="padding: 12px 14px; background: #E2EEEC; border-radius: 14px; font-size: 14px; font-weight: 700; color: #5A7370; text-decoration: line-through">排卵誘発の注射 150IU の時間です</div>
+            <div style="font-size: 13px; font-weight: 700; color: #15796A; margin-top: 8px">Otonariの通知</div>
+            <div style="padding: 12px 14px; background: #FFFFFF; border: 2px solid #66D9DB; border-radius: 14px; display: flex; gap: 10px; align-items: center">
+              <img src="assets/app-icon.png" alt="" style="width: 34px; height: 34px; border-radius: 8px; border: 1px solid #E2EEEC; flex-shrink: 0">
+              <div style="font-size: 15px; font-weight: 700">確認する項目があります</div>
+            </div>
+          </div>
+          <h3 style="margin: 0; font-size: 20px; font-weight: 900">通知に薬の名前は出ません</h3>
+          <p style="margin: 0; font-size: 15px; color: #5A7370">通知に表示する文面は、自分で変更できます。</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <div style="height: 300px; box-sizing: border-box; border-radius: 32px; background: #F4FAF9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px">
+            <svg aria-hidden="true" width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#15796A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+            <div style="font-size: 20px; font-weight: 900">ロック中</div>
+            <div style="font-size: 13px; color: #5A7370">中身を表示するには認証してください。</div>
+            <div style="padding: 8px 26px; border: 2px solid #15796A; border-radius: 14px; font-size: 14px; font-weight: 700; color: #15796A">解除する</div>
+          </div>
+          <h3 style="margin: 0; font-size: 20px; font-weight: 900">生体認証でアプリをロック</h3>
+          <p style="margin: 0; font-size: 15px; color: #5A7370">アプリを開くときに認証を求めます。</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <div style="height: 300px; box-sizing: border-box; border-radius: 32px; overflow: hidden; background: #1E4A43; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+            <div style="display: flex; align-items: center; gap: 8px">
+              <img src="assets/app-icon.png" alt="" style="width: 26px; height: 26px; border-radius: 7px">
+              <span style="font-size: 15px; font-weight: 600; color: #FFFFFF">Otonari</span>
+            </div>
+            <div style="width: 105px; height: 228px; border-radius: 14px; overflow: hidden; background: #F4FAF9">
+              <img loading="lazy" src="assets/screen-today.png" alt="ぼかされたOtonariの画面" style="display: block; width: 105px; height: auto; filter: blur(4px)">
+            </div>
+          </div>
+          <h3 style="margin: 0; font-size: 20px; font-weight: 900">切り替え中は画面をぼかします</h3>
+          <p style="margin: 0; font-size: 15px; color: #5A7370">アプリを切り替えている間、画面の中身は見えません。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: 72px 24px">
+    <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+      <h2 style="margin: 0; text-align: center; font-size: clamp(26px, 3vw, 36px); font-weight: 900; line-height: 1.4">はじめかた</h2>
+      <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+        <li style="padding: 28px; border-radius: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
+          <div style="width: 40px; height: 40px; border-radius: 999px; background: #15796A; color: #FFFFFF; font-weight: 900; display: flex; align-items: center; justify-content: center">1</div>
+          <div style="font-size: 18px; font-weight: 700">アプリをダウンロード</div>
+          <p style="margin: 0; font-size: 15px; color: #5A7370">iPhoneに対応しています。Android版は準備中です。</p>
+        </li>
+        <li style="padding: 28px; border-radius: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
+          <div style="width: 40px; height: 40px; border-radius: 999px; background: #15796A; color: #FFFFFF; font-weight: 900; display: flex; align-items: center; justify-content: center">2</div>
+          <div style="font-size: 18px; font-weight: 700">薬を登録</div>
+          <p style="margin: 0; font-size: 15px; color: #5A7370">薬の名前・用量・使う時刻を登録します。</p>
+        </li>
+        <li style="padding: 28px; border-radius: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
+          <div style="width: 40px; height: 40px; border-radius: 999px; background: #15796A; color: #FFFFFF; font-weight: 900; display: flex; align-items: center; justify-content: center">3</div>
+          <div style="font-size: 18px; font-weight: 700">通知が届いたら記録</div>
+          <p style="margin: 0; font-size: 15px; color: #5A7370">通知から、またはアプリの「使用」を押して記録します。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="price" style="background: #FFFFFF; padding: 72px 24px">
+    <div style="max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
+      <h2 style="margin: 0; text-align: center; font-size: clamp(26px, 3vw, 36px); font-weight: 900; line-height: 1.4">料金</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
+        <div style="padding: 32px; border-radius: 28px; border: 2px solid #E2EEEC; display: flex; flex-direction: column; gap: 12px">
+          <div style="font-size: 18px; font-weight: 700">基本機能</div>
+          <div style="font-size: 36px; font-weight: 900; color: #15796A">無料</div>
+          <ul style="margin: 0; padding-left: 1.2em; font-size: 15px; color: #5A7370">
+            <li>薬の登録</li>
+            <li>時刻・持ち物確認の通知</li>
+            <li>記録と履歴（期間の制限なし）</li>
+            <li>ロック・通知文面の変更</li>
+          </ul>
+        </div>
+        <div style="padding: 32px; border-radius: 28px; border: 2px solid #66D9DB; background: #F4FAF9; display: flex; flex-direction: column; gap: 12px">
+          <div style="font-size: 18px; font-weight: 700">パートナーと見守る</div>
+          <div style="font-size: 36px; font-weight: 900; color: #15796A">月額500円<span style="display: inline-block; white-space: nowrap; font-size: 18px; font-weight: 700; color: #5A7370">　または年額4,800円</span></div>
+          <ul style="margin: 0; padding-left: 1.2em; font-size: 15px; color: #5A7370">
+            <li>記録がないときにパートナーへ通知</li>
+            <li>薬の名前や種類は送りません</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin: 0; text-align: center; font-size: 14px; color: #5A7370">解約は、App Storeの定期購入の設定からいつでも行えます。</p>
+    </div>
+  </section>
+
+  <section id="faq" style="padding: 72px 24px">
+    <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+      <h2 style="margin: 0; text-align: center; font-size: clamp(26px, 3vw, 36px); font-weight: 900; line-height: 1.4">よくある質問</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 12px; align-items: start">
+        <details open="" style="padding: 22px 26px; border-radius: 20px; background: #FFFFFF">
+          <summary style="font-size: 17px; font-weight: 700">妊活中の薬の飲み忘れを防ぐには、どうすればいいですか？</summary>
+          <p style="margin: 12px 0 0; font-size: 15px; color: #5A7370">薬ごとに時刻を決めて、通知が届くようにしておくと、頭の中だけで覚えておく必要がなくなります。Otonariでは、薬を登録するとその時刻に通知が届き、通知から記録まで行えます。</p>
+        </details>
+        <details open="" style="padding: 22px 26px; border-radius: 20px; background: #FFFFFF">
+          <summary style="font-size: 17px; font-weight: 700">トリガー注射の時間を忘れないようにできますか？</summary>
+          <p style="margin: 12px 0 0; font-size: 15px; color: #5A7370">登録した時刻に通知が届きます。分類を「トリガー」にした薬は、端末がマナーモードでも通知音が鳴ります。「今日」の一覧ではトリガー注射を色分けして表示します。打つ時刻は、必ず医療機関の指示に従ってください。</p>
+        </details>
+        <details open="" style="padding: 22px 26px; border-radius: 20px; background: #FFFFFF">
+          <summary style="font-size: 17px; font-weight: 700">通知を見られて、妊活中だと知られませんか？</summary>
+          <p style="margin: 12px 0 0; font-size: 15px; color: #5A7370">通知に薬の名前は出ません。通知の文面は自分で変更できます。アプリは生体認証でロックでき、アプリを切り替えている間は画面がぼかされます。</p>
+        </details>
+        <details open="" style="padding: 22px 26px; border-radius: 20px; background: #FFFFFF">
+          <summary style="font-size: 17px; font-weight: 700">パートナーに薬の内容は伝わりますか？</summary>
+          <p style="margin: 12px 0 0; font-size: 15px; color: #5A7370">伝わりません。パートナーに届くのは、決まった時刻を過ぎても記録がないことを知らせる通知だけです。</p>
+        </details>
+        <details open="" style="padding: 22px 26px; border-radius: 20px; background: #FFFFFF">
+          <summary style="font-size: 17px; font-weight: 700">料金はかかりますか？</summary>
+          <p style="margin: 12px 0 0; font-size: 15px; color: #5A7370">薬の登録・通知・記録は無料です。パートナーへの通知のみ有料で、月額500円または年額4,800円です。</p>
+        </details>
+        <details open="" style="padding: 22px 26px; border-radius: 20px; background: #FFFFFF">
+          <summary style="font-size: 17px; font-weight: 700">Otonariは医療機器ですか？</summary>
+          <p style="margin: 12px 0 0; font-size: 15px; color: #5A7370">いいえ。Otonariは服薬の時刻を知らせるリマインダーアプリで、医師や薬剤師の指導に代わるものではありません。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: #FFFFFF; padding: 72px 24px">
+    <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 40px">
+      <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
+        <h2 style="margin: 0; font-size: clamp(28px, 3.4vw, 42px); font-weight: 900; line-height: 1.4">大切なことが増えても、<br><span style="color: #15796A">身軽</span>でいよう。</h2>
+        <p style="margin: 0; font-size: 17px; color: #5A7370">服薬を伴う妊活という新しい責任が増えても、自分で抱え込んで管理する必要はありません。任せられることは任せていいんです。</p>
+        <a href="#download" style="display: inline-flex; align-items: center; min-height: 56px; padding: 0 32px; border-radius: 999px; background: #15796A; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 16px">アプリをダウンロード</a>
+      </div>
+      <div style="flex: 0 1 360px; min-width: 0; display: flex; justify-content: center">
+        <div style="width: 340px; max-width: 100%; aspect-ratio: 1 / 1; border-radius: 999px; background: #E3F4F1; display: flex; align-items: center; justify-content: center">
+          <img loading="lazy" src="assets/illust-couple.png" alt="向かい合う2人" style="width: 72%; height: auto; display: block">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background: #12302B; color: #E2EEEC; padding: 48px 24px">
+    <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+        <div style="font-size: 22px; font-weight: 900; color: #FFFFFF">Otonari</div>
+        <nav aria-label="フッターリンク" style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px">
+          <a href="privacy-policy.html" style="color: #E2EEEC">プライバシーポリシー</a>
+          <a href="terms-of-service.html" style="color: #E2EEEC">利用規約</a>
+          <a href="support.html" style="color: #E2EEEC">お問い合わせ</a>
+          <a href="account-deletion.html" style="color: #E2EEEC">アカウントの削除</a>
+        </nav>
+      </div>
+      <p style="margin: 0; font-size: 13px; line-height: 1.8; color: #C9DDD9">Otonariは医療機器ではなく、医師や薬剤師の指導に代わるものではありません。服薬に関する判断は、必ず医療機関の指示に従ってください。通知は端末の設定や通信状況によって届かない場合があります。</p>
+      <p style="margin: 0; font-size: 12px; color: #C9DDD9">© Otonari</p>
+    </div>
+  </footer></div>
+
 </body>
 </html>
