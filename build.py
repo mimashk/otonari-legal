@@ -389,7 +389,29 @@ def lp_body():
         body = f.read()
     if "{{CTA}}" not in body:
         sys.exit("lp-body.html に {{CTA}} がありません。書き出しの加工手順を確認すること。")
-    return body.replace("{{CTA}}", lp_cta())
+    body = body.replace("{{CTA}}", lp_cta())
+
+    """
+    ★★**「ダウンロード」のボタンは App Store へ直接飛ばす。**
+
+    書き出しは `#download`（ヒーローのCTA）へのページ内リンクになっている。
+    ⚠️ **飛び先が `<div>` なので `section { scroll-margin-top }` が効かない。**
+      追従ヘッダーの下にボタンが潜り、**押した人がボタンを見失う**。
+    ⚠️ そもそも下まで読んだ人を上へ戻すのは不親切。押したら買える場所へ送る。
+
+    ★公開前（`APP_STORE_URL` が `None`）はページ内リンクのまま残す。
+      飛び先の「近日公開」の表示に着地するので、行き止まりにはならない。
+    ★文言を替えるのは**下部のボタンだけ**。ヘッダーのボタンは 390px 幅で
+      ロゴと横に並ぶので、長くすると折り返す。
+    ⚠️ `</a>` まで含めて置換すること。「使い方」の手順1の見出しが
+      同じ文言の `<div>` で、そちらを巻き込むと見出しが壊れる。
+    """
+    if APP_STORE_URL:
+        body = body.replace('<a href="#download"', '<a href="%s"' % html.escape(APP_STORE_URL))
+        body = body.replace(">アプリをダウンロード</a>", ">App Storeでダウンロード</a>")
+        if 'href="#download"' in body:
+            sys.exit("#download へのリンクが残っています。書き出しの形が変わった可能性があります。")
+    return body
 
 
 # ★`<details>` を1つずつ拾って FAQPage にする。
