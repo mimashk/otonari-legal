@@ -296,7 +296,7 @@ INDEX_DESC = (
 # ★★**公開前は None。** App Store に並んだら URL を入れる。
 #   None のあいだ、ヒーローのボタンは押せない「近日公開」の表示になる。
 #   ⚠️ リンク先の無い `href="#"` を出さないための仕掛け。消さないこと。
-APP_STORE_URL = None
+APP_STORE_URL = "https://apps.apple.com/jp/app/id6818014104"
 
 # ★デザイン側の <helmet> にあたる CSS。インラインで書けないものだけを置く。
 #   ⚠️ 配色・余白はすべて lp-body.html のインライン style が持っている。
